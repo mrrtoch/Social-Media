@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr Toch - Deep Gold & Obsidian Black Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body { 
+            background: #030304; 
+            font-family: 'Kantumruy Pro', sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            overflow: hidden; 
+            position: relative;
+        }
+
+        .bg-glow-1 {
+            position: absolute;
+            width: 550px;
+            height: 550px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.25) 0%, rgba(255, 215, 0, 0.08) 40%, rgba(0,0,0,0) 70%);
+            top: -20%;
+            left: -15%;
+            filter: blur(90px);
+            animation: floatGlow 8s ease-in-out infinite alternate;
+        }
+
+        .bg-glow-2 {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.2) 0%, rgba(184, 134, 11, 0.05) 50%, rgba(0,0,0,0) 70%);
+            bottom: -20%;
+            right: -15%;
+            filter: blur(90px);
+            animation: floatGlow 10s ease-in-out infinite alternate-reverse;
+        }
+
+        @keyframes floatGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 40px) scale(1.2); }
+        }
+
+        .card { 
+            background: rgba(10, 10, 12, 0.92); 
+            backdrop-filter: blur(35px);
+            -webkit-backdrop-filter: blur(35px);
+            width: 360px; 
+            padding: 35px 28px; 
+            border-radius: 32px; 
+            text-align: center; 
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.95), 
+                        0 0 50px rgba(212, 175, 55, 0.25),
+                        inset 0 1px 1px rgba(255, 235, 150, 0.4); 
+            position: relative; 
+            z-index: 10;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 40px 90px rgba(0, 0, 0, 1), 0 0 60px rgba(255, 215, 0, 0.35);
+        }
+
+        .img-wrapper { 
+            position: relative; 
+            width: 110px; 
+            height: 110px; 
+            margin: 0 auto 15px; 
+        }
+
+        .img-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffe066, #d4af37, #aa771c, #fff2a3);
+            background-size: 300% 300%;
+            animation: goldShine 3.5s linear infinite;
+            filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.8));
+        }
+
+        @keyframes goldShine {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .img-container { 
+            width: 100%; 
+            height: 100%; 
+            border-radius: 50%; 
+            position: relative;
+            overflow: hidden; 
+            border: 3px solid #0a0a0c; 
+            z-index: 2;
+        }
+
+        .img-container img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            transition: transform 0.5s ease;
+        }
+
+        .img-wrapper:hover img {
+            transform: scale(1.1);
+        }
+
+        h1 { 
+            background: linear-gradient(135deg, #ffffff, #ffe066, #d4af37, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 24px; 
+            font-weight: 700; 
+            letter-spacing: 0.5px;
+            margin-bottom: 4px; 
+            filter: drop-shadow(0 2px 8px rgba(212, 175, 55, 0.4));
+        }
+
+        .subtitle { 
+            color: #b3ad9e; 
+            font-size: 13px; 
+            margin-bottom: 20px; 
+            font-weight: 400; 
+        }
+
+        .player-box {
+            background: rgba(18, 18, 22, 0.95);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 24px;
+            padding: 20px 16px;
+            margin-bottom: 20px;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.9), 0 0 15px rgba(212, 175, 55, 0.1);
+        }
+
+        .track-details { margin-bottom: 10px; }
+        .track-name { 
+            color: #ffffff; 
+            font-size: 14px; 
+            font-weight: 700; 
+            white-space: nowrap; 
+            overflow: hidden; 
+            text-overflow: ellipsis; 
+            letter-spacing: 0.3px;
+        }
+        .artist-name { 
+            color: #ffd700; 
+            font-size: 12px; 
+            margin-top: 2px; 
+            font-weight: 600;
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+        }
+
+        .progress-container {
+            margin: 12px 0 16px;
+        }
+
+        .progress-bar-wrapper {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #d4af37, #ffe066);
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+            transition: width 0.1s linear;
+        }
+
+        .time-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #b3ad9e;
+            margin-top: 6px;
+            font-family: monospace;
+        }
+
+        .visualizer {
+            display: flex; 
+            justify-content: center; 
+            align-items: flex-end;
+            gap: 4px; 
+            height: 20px; 
+            margin-bottom: 14px;
+        }
+
+        .v-bar {
+            width: 3px; 
+            height: 3px; 
+            background: rgba(212, 175, 55, 0.3);
+            border-radius: 10px; 
+            transition: height 0.15s ease, background 0.3s ease;
+        }
+
+        .playing .v-bar { 
+            background: linear-gradient(to top, #d4af37, #ffffff); 
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.9);
+        }
+
+        .controls { 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 16px; 
+        }
+
+        .btn-action {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: #ffd700; 
+            width: 40px; 
+            height: 40px; 
+            border-radius: 50%;
+            cursor: pointer; 
+            transition: all 0.3s ease;
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 13px;
+        }
+
+        .btn-action:hover { 
+            background: rgba(212, 175, 55, 0.2);
+            border-color: #ffffff;
+            transform: scale(1.1); 
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+        }
+
+        .btn-play {
+            background: linear-gradient(135deg, #ffe066, #d4af37, #aa771c);
+            background-size: 200% 200%;
+            animation: goldShine 4s ease infinite;
+            width: 48px; 
+            height: 48px; 
+            border: none;
+            color: #030304;
+            font-size: 15px;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+        }
+
+        .btn-play:hover { 
+            box-shadow: 0 0 30px rgba(255, 215, 0, 1); 
+            transform: scale(1.1); 
+        }
+
+        .social-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 12px; 
+        }
+
+        .social-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 16px; 
+            padding: 12px 0; 
+            color: #ffd700;
+            text-decoration: none; 
+            font-size: 18px; 
+            transition: all 0.3s ease;
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+        }
+
+        .social-card:hover {
+            background: linear-gradient(135deg, #ffe066, #d4af37); 
+            color: #030304;
+            transform: translateY(-3px); 
+            border-color: transparent;
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5);
+        }
+
+        #ytPlayerContainer {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <div id="ytPlayerContainer"></div>
+
+    <div class="card">
+        <div class="img-wrapper">
+            <div class="img-container">
+                <img src="a1.jpg" alt="Profile">
+            </div>
+        </div>
+
+        <h1>Mr Toch</h1>
+        <p class="subtitle">ស្វាគមន៍មកកាន់ Social Media របស់ខ្ញុំ</p>
+
+        <div class="player-box">
+            <div class="track-details">
+                <div class="track-name" id="trackTitle">Hai Yu Ni 海嶼你</div>
+                <div class="artist-name" id="trackArtist">Mandarin Chill</div>
+            </div>
+
+            <div class="visualizer" id="visualizer">
+                <div class="v-bar"></div><div class="v-bar"></div><div class="v-bar"></div>
+                <div class="v-bar"></div><div class="v-bar"></div><div class="v-bar"></div>
+                <div class="v-bar"></div><div class="v-bar"></div><div class="v-bar"></div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar-wrapper" id="progressWrapper" onclick="seekTrack(event)">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <div class="time-info">
+                    <span id="currentTime">00:00</span>
+                    <span id="duration">00:00</span>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="btn-action" onclick="prevTrack()"><i class="fas fa-backward"></i></button>
+                <button class="btn-action btn-play" id="playBtn" onclick="togglePlay()"><i class="fas fa-play"></i></button>
+                <button class="btn-action" onclick="nextTrack()"><i class="fas fa-forward"></i></button>
+            </div>
+        </div>
+
+        <div class="social-grid">
+            <a href="https://web.facebook.com/toch.fb/" target="_blank" class="social-card"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://t.me/mrr_toch" target="_blank" class="social-card"><i class="fab fa-telegram-plane"></i></a>
+            <a href="https://www.tiktok.com/@toch.fb2" target="_blank" class="social-card"><i class="fab fa-tiktok"></i></a>
+        </div>
+    </div>
+
+    <script>
+        const tracks = [
+            { title: "Hai Yu Ni 海嶼你", artist: "Mandarin Chill", id: "pfHoO-laJ50" },
+            { title: "Lost in Angkor", artist: "Khmer Hip-Hop", id: "CzwSaSnD2bk" },
+            { title: "យើងមិនគួរស្គាល់គ្នាតាំងពីដំបូង", artist: "Rith Pros Pov", id: "ADKyi0GaT84" },
+            { title: "Dui Ni Shuo 对你说", artist: "Mandarin Pop", id: "rTW4Sc8kDMo" },
+            { title: "Mo Ban 末班", artist: "Emotional Ballad", id: "pomLQ2qiQl4" }
+        ];
+
+        let currentIndex = 0;
+        let isPlaying = false;
+        let player;
+        let vizInterval;
+        let progressInterval;
+
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('ytPlayerContainer', {
+                height: '1',
+                width: '1',
+                videoId: tracks[0].id,
+                playerVars: {
+                    'autoplay': 0,
+                    'controls': 0,
+                    'playsinline': 1
+                },
+                events: {
+                    'onStateChange': onPlayerStateChange
+                }
+            });
+        }
+
+        function onPlayerStateChange(event) {
+            if (event.data === YT.PlayerState.PLAYING) {
+                startProgressTimer();
+            } else {
+                stopProgressTimer();
+            }
+
+            if (event.data === YT.PlayerState.ENDED) {
+                nextTrack();
+            }
+        }
+
+        function togglePlay() {
+            if (!player) return;
+
+            if (isPlaying) {
+                player.pauseVideo();
+                isPlaying = false;
+                document.getElementById('playBtn').innerHTML = '<i class="fas fa-play"></i>';
+                stopVisualizer();
+            } else {
+                player.playVideo();
+                isPlaying = true;
+                document.getElementById('playBtn').innerHTML = '<i class="fas fa-pause"></i>';
+                startVisualizer();
+            }
+        }
+
+        function selectTrack(index) {
+            currentIndex = parseInt(index);
+            const track = tracks[currentIndex];
+            document.getElementById('trackTitle').innerText = track.title;
+            document.getElementById('trackArtist').innerText = track.artist;
+            resetProgress();
+
+            if (player && player.loadVideoById) {
+                player.loadVideoById(track.id);
+                isPlaying = true;
+                document.getElementById('playBtn').innerHTML = '<i class="fas fa-pause"></i>';
+                startVisualizer();
+            }
+        }
+
+        function nextTrack() {
+            let nextIndex = (currentIndex + 1) % tracks.length;
+            selectTrack(nextIndex);
+        }
+
+        function prevTrack() {
+            let prevIndex = (currentIndex - 1 + tracks.length) % tracks.length;
+            selectTrack(prevIndex);
+        }
+
+        function startProgressTimer() {
+            clearInterval(progressInterval);
+            progressInterval = setInterval(() => {
+                if (player && player.getCurrentTime && player.getDuration) {
+                    const current = player.getCurrentTime();
+                    const total = player.getDuration();
+                    
+                    if (total > 0) {
+                        const pct = (current / total) * 100;
+                        document.getElementById('progressBar').style.width = pct + '%';
+                        document.getElementById('currentTime').innerText = formatTime(current);
+                        document.getElementById('duration').innerText = formatTime(total);
+                    }
+                }
+            }, 500);
+        }
+
+        function stopProgressTimer() {
+            clearInterval(progressInterval);
+        }
+
+        function resetProgress() {
+            document.getElementById('progressBar').style.width = '0%';
+            document.getElementById('currentTime').innerText = '00:00';
+            document.getElementById('duration').innerText = '00:00';
+        }
+
+        function seekTrack(event) {
+            if (!player || !player.getDuration) return;
+            const wrapper = document.getElementById('progressWrapper');
+            const rect = wrapper.getBoundingClientRect();
+            const clickX = event.clientX - rect.left;
+            const width = rect.width;
+            const duration = player.getDuration();
+            
+            if (duration > 0) {
+                const seekToTime = (clickX / width) * duration;
+                player.seekTo(seekToTime, true);
+                document.getElementById('progressBar').style.width = ((clickX / width) * 100) + '%';
+            }
+        }
+
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+        }
+
+        function startVisualizer() {
+            const visualizer = document.getElementById('visualizer');
+            const bars = document.querySelectorAll('.v-bar');
+            visualizer.classList.add('playing');
+            clearInterval(vizInterval);
+            vizInterval = setInterval(() => {
+                bars.forEach(bar => {
+                    const h = Math.floor(Math.random() * 18) + 3;
+                    bar.style.height = h + 'px';
+                });
+            }, 120);
+        }
+
+        function stopVisualizer() {
+            const visualizer = document.getElementById('visualizer');
+            const bars = document.querySelectorAll('.v-bar');
+            visualizer.classList.remove('playing');
+            clearInterval(vizInterval);
+            bars.forEach(bar => bar.style.height = '3px');
+        }
+    </script>
+</body>
+</html>
